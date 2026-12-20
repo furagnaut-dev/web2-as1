@@ -2,7 +2,7 @@ import { readAll, writeAll } from "./storage.js";
 import { parseBody, sendJson } from "./utils.js";
 import { randomUUID } from "node:crypto";
 import { pickFields, validateEvent } from "./validate.js";
-import { write } from "node:fs";
+import { read, write } from "node:fs";
 
 const info = {
     name: "Muratov Anuar",
@@ -60,6 +60,51 @@ export async function createRecord(req, res, params, query) {
     await writeAll(records)
     sendJson(res, 201, {data: event}, { Location: `api/events/${event.id}`})
 }
-export async function replaceRecord(req, res, params, query) {}
-export async function updateField(req, res, params, query) {}
-export async function deleteRecord(req, res, params, query) {}
+export async function replaceRecord(req, res, params, query) {
+    const records = await readAll()
+    const index = records.findIndex((value) => value.id === params.id)
+    if (index === -1) return notFound(res)
+    
+    const body = await parseBody(req)
+    if (body === null) {
+        sendJson(res, 400, {error:{status:400, message:"Invalid JSON"}})
+        return
+    }
+    const err = validateEvent(body)
+    if (err.length > 0) {
+        sendJson(res, 400, {error:{status:400, message:"Validation Failed", err: err}})
+        return
+    }
+    const old = records[index]
+    const updated = {id: old.id, ...pickFields(body), createdAt: old.createdAt, updatedAt: new Date().toISOString()}
+    records[index] = updated
+    await writeAll(records)
+    sendJson(res, 200, {data: updated})
+}
+export async function updateField(req, res, params, query) {
+    const records = await readAll()
+    const index = records.findIndex((value) => value.id === params.id)
+    if (index === -1) return notFound(res)
+    
+    const body = await parseBody(req)
+    if (body === null) {
+        sendJson(res, 400, {error:{status:400, message:"Invalid JSON"}})
+    }
+
+    const err = await validateEvent(body)
+    if (err) {
+        sendJson(res, 400, {error:{status:400, message:"Validation Failed", err: err}})
+        return
+    }
+    const updated = {...records[index], ...pickFields(body), updatedAt: new Date().toISOString()}
+    await writeAll(records)
+    sendJson(res, 200, {data: updated})
+}
+export async function deleteRecord(req, res, params, query) {
+    const records = await readAll()
+    const index = records.findIndex((value) => value.id === params.id)
+    if (index === -1) return notFound(res)
+    records.splice(index, 1)
+    await writeAll(records)
+    sendJson(res, 204)
+}

@@ -5,7 +5,14 @@ const PORT = process.env.PORT || 3000;
 
 const server = createServer(async (req, res) => {
     logger(req, res);
-    await route(req, res);
+    try {
+        await route(req, res);
+    } catch (error) {
+        console.error(error)
+        if (!res.headersSent) {
+            sendJson(res, 500, {error:{status:500, message:"Internal Server Error"}})
+        }
+    }
 })
 
 server.listen(PORT, ()=>{
