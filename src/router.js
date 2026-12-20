@@ -44,7 +44,7 @@ export async function route(req, res) {
         if (entry.method === req.method) {
             await entry.handler(req, res, params, url.searchParams)
             return
-       }   
+       }
     }
         if (methods.length > 0) {sendJson(res, 405, { error: { status: 405, message: "Method Not Allowed" } },{ Allow: methods.join(", ") });
         return;

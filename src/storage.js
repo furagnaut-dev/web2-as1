@@ -20,5 +20,3 @@ export async function writeAll(data) {
     await mkdir(dir_path, { recursive: true });
     await writeFile(file_path, json, 'utf-8');
 }
-
-console.log(await readAll())
