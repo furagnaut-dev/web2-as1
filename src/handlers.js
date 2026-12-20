@@ -2,7 +2,6 @@ import { readAll, writeAll } from "./storage.js";
 import { parseBody, sendJson } from "./utils.js";
 import { randomUUID } from "node:crypto";
 import { pickFields, validateEvent } from "./validate.js";
-import { read, write } from "node:fs";
 
 const info = {
     name: "Muratov Anuar",
@@ -58,7 +57,7 @@ export async function createRecord(req, res, params, query) {
     const records = await readAll()
     records.push(event)
     await writeAll(records)
-    sendJson(res, 201, {data: event}, { Location: `api/events/${event.id}`})
+    sendJson(res, 201, {data: event}, { Location: `/api/events/${event.id}`})
 }
 export async function replaceRecord(req, res, params, query) {
     const records = await readAll()
