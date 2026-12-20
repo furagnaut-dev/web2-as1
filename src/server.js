@@ -1,10 +1,11 @@
 import { createServer } from "node:http";
 import { sendJson } from "./utils.js";
+import {route} from "./router.js";
 const PORT = process.env.PORT || 3000;
 
-const server = createServer((req, res) => {
+const server = createServer(async (req, res) => {
     logger(req, res);
-    sendJson(res, 200, data);
+    await route(req, res);
 })
 
 server.listen(PORT, ()=>{
