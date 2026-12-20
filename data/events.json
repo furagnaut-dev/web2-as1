@@ -1,20 +1,12 @@
 [
   {
-    "id": "9fdd4803-bce0-4607-bd55-6a71dac0dea6",
-    "title": "Open Mic Evening",
-    "city": "Shymkent",
-    "date": "2027-05-05",
-    "createdAt": "2026-12-20T15:22:16.711Z",
-    "updatedAt": "2026-12-20T15:22:16.711Z"
-  },
-  {
     "id": "08914748-9b35-48c4-8d03-9e311ca87d16",
     "title": "Tech Meetup",
     "city": "Astana",
     "date": "2027-02-15",
-    "capacity": 80,
+    "capacity": 99,
     "createdAt": "2026-12-20T15:22:31.793Z",
-    "updatedAt": "2026-12-20T15:22:31.793Z"
+    "updatedAt": "2026-12-20T16:15:20.710Z"
   },
   {
     "id": "bd172986-d7f5-4c26-b460-04b3a1148950",

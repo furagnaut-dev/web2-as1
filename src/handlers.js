@@ -33,13 +33,13 @@ export async function listRecords(req, res, params, query) {
     if (city) {
         result = records.filter((value) => value.city.toLowerCase() === city.toLowerCase());
     }
-    sendJson(res, 200, {data: result})
+    sendJson(res, 200, {count: result.length, data: result})
 }
 export async function getRecord(req, res, params, query) {
     const records = await readAll()
     const record = records.find((value) => value.id === params.id)
     if (!record) return notFound(res);
-    sendJson(200, res, record)
+    sendJson(res, 200, {data: record})
 }
 export async function createRecord(req, res, params, query) {
     const body = await parseBody(req);
@@ -49,7 +49,7 @@ export async function createRecord(req, res, params, query) {
     }
     const err = validateEvent(body)
     if (err.length > 0) {
-        sendJson(res, 400, {error: {status:400, message:"Validation Failed", err: err}})
+        sendJson(res, 400, {error: {status:400, message:"Validation failed", details: err}})
         return
     }
     const now = new Date().toISOString()
@@ -71,7 +71,7 @@ export async function replaceRecord(req, res, params, query) {
     }
     const err = validateEvent(body)
     if (err.length > 0) {
-        sendJson(res, 400, {error:{status:400, message:"Validation Failed", err: err}})
+        sendJson(res, 400, {error:{status:400, message:"Validation failed", details: err}})
         return
     }
     const old = records[index]
@@ -80,7 +80,7 @@ export async function replaceRecord(req, res, params, query) {
     await writeAll(records)
     sendJson(res, 200, {data: updated})
 }
-export async function updateField(req, res, params, query) {
+export async function updateRecord(req, res, params, query) {
     const records = await readAll()
     const index = records.findIndex((value) => value.id === params.id)
     if (index === -1) return notFound(res)
@@ -88,14 +88,16 @@ export async function updateField(req, res, params, query) {
     const body = await parseBody(req)
     if (body === null) {
         sendJson(res, 400, {error:{status:400, message:"Invalid JSON"}})
+        return
     }
 
-    const err = await validateEvent(body)
-    if (err) {
-        sendJson(res, 400, {error:{status:400, message:"Validation Failed", err: err}})
+    const err = validateEvent(body, true)
+    if (err.length > 0) {
+        sendJson(res, 400, {error:{status:400, message:"Validation failed", details: err}})
         return
     }
     const updated = {...records[index], ...pickFields(body), updatedAt: new Date().toISOString()}
+    records[index] = updated
     await writeAll(records)
     sendJson(res, 200, {data: updated})
 }

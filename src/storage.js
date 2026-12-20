@@ -2,14 +2,14 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 const dir_path = path.join(import.meta.dirname, "..", "data");
 const file_path = path.join(import.meta.dirname, "..","data","events.json");
-export async function readAll(defaultData = {}) {
+export async function readAll(defaultData = []) {
     try {
         const rawString = await readFile(file_path, 'utf-8');
         return JSON.parse(rawString);
     } catch (error) {
         if (error.code === 'ENOENT') {
             await writeAll(defaultData);
-            return;
+            return defaultData;
         }
         throw error;
     }

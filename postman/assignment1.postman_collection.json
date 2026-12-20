@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "Assignment 1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get API info",
+      "request": { "method": "GET", "url": "http://localhost:3000/" }
+    },
+    {
+      "name": "List events",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/events?city=Astana" }
+    },
+    {
+      "name": "Get event",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/events/08914748-9b35-48c4-8d03-9e311ca87d16" }
+    },
+    {
+      "name": "Create event",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"title\": \"Hackathon\", \"city\": \"Astana\", \"date\": \"2027-06-12\", \"capacity\": 120 }" },
+        "url": "http://localhost:3000/api/events"
+      }
+    },
+    {
+      "name": "Replace event",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"title\": \"Tech Meetup\", \"city\": \"Almaty\", \"date\": \"2027-02-20\", \"capacity\": 100 }" },
+        "url": "http://localhost:3000/api/events/08914748-9b35-48c4-8d03-9e311ca87d16"
+      }
+    },
+    {
+      "name": "Update event",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"capacity\": 99 }" },
+        "url": "http://localhost:3000/api/events/08914748-9b35-48c4-8d03-9e311ca87d16"
+      }
+    },
+    {
+      "name": "Delete event",
+      "request": { "method": "DELETE", "url": "http://localhost:3000/api/events/9fdd4803-bce0-4607-bd55-6a71dac0dea6" }
+    },
+    {
+      "name": "Invalid JSON",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"title\": " },
+        "url": "http://localhost:3000/api/events"
+      }
+    },
+    {
+      "name": "Validation error",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"city\": \"Astana\", \"date\": \"2027-02-30\", \"capacity\": -5 }" },
+        "url": "http://localhost:3000/api/events"
+      }
+    },
+    {
+      "name": "Not found",
+      "request": { "method": "GET", "url": "http://localhost:3000/api/events/does-not-exist" }
+    },
+    {
+      "name": "Method not allowed",
+      "request": { "method": "DELETE", "url": "http://localhost:3000/api/events" }
+    }
+  ]
+}
